@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://dannyvfilms.github.io/floppy/">
   <meta property="og:image" content="https://dannyvfilms.github.io/assets/floppy-banner.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Floppy — Self-Hosted Media Tracker &amp; Personal Media Diary</title>
+  <title>Floppy: Self-Hosted Media Tracker &amp; Personal Media Diary</title>
   <link rel="icon" href="../assets/floppy-icon.png">
   <style>
     :root {
@@ -138,6 +138,65 @@
     }
     .hero-art img { width: 100%; }
 
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 38px;
+    }
+    .media-card {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(25, 22, 66, .92), rgba(12, 11, 39, .9));
+      font-weight: 850;
+    }
+    .media-icon {
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(151, 122, 255, .22);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(176, 92, 255, .18), rgba(36, 215, 255, .1));
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .media-card:nth-child(3n + 2) .media-icon { background: linear-gradient(145deg, rgba(255, 157, 32, .2), rgba(255, 226, 64, .08)); }
+    .media-card:nth-child(3n) .media-icon { background: linear-gradient(145deg, rgba(36, 215, 255, .18), rgba(113, 224, 0, .08)); }
+    .why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .why-card {
+      padding: clamp(24px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(25, 22, 66, .92), rgba(12, 11, 39, .9));
+    }
+    .why-card h3 { margin: 0 0 10px; font-size: 1.35rem; }
+    .why-card p { margin: 0; color: var(--muted); }
+    .stats-art { margin-top: 22px; }
+    .stats-art img { width: 100%; }
+    .link-section { padding-top: 30px; }
+    .link-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: radial-gradient(ellipse at 100% 0%, rgba(36, 215, 255, .12), transparent 42%), linear-gradient(135deg, rgba(27, 24, 69, .96), rgba(10, 9, 34, .96));
+      box-shadow: var(--shadow);
+    }
+    .link-panel.features-panel { background: radial-gradient(ellipse at 100% 0%, rgba(176, 92, 255, .2), transparent 44%), linear-gradient(135deg, rgba(27, 24, 69, .96), rgba(10, 9, 34, .96)); }
+    .link-panel h2 { max-width: 660px; font-size: clamp(1.8rem, 3.6vw, 2.75rem); }
+    .link-panel p:not(.eyebrow) { max-width: 660px; margin: 16px 0 0; color: var(--muted); }
+    .link-panel .button { flex: 0 0 auto; }
+
     .section { padding: 82px 0; border-top: 1px solid rgba(151, 122, 255, .15); }
     .section h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.7rem); letter-spacing: -.05em; line-height: 1; }
     .section-intro { max-width: 760px; margin: 20px 0 0; color: var(--muted); font-size: 1.08rem; }
@@ -210,7 +269,11 @@
       .section { padding: 62px 0; }
       .feature { gap: 16px; }
       .feature-mark { width: 42px; height: 42px; border-radius: 12px; }
+      .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .why-grid { grid-template-columns: 1fr; }
+      .link-panel { flex-direction: column; align-items: flex-start; }
     }
+    @media (max-width: 420px) { .media-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .media-card { min-height: 70px; padding: 12px; font-size: .92rem; } }
     @media (max-width: 760px) {
       header { flex-direction: row; align-items: center; gap: 16px; }
       .mobile-nav { position: relative; }
@@ -258,50 +321,71 @@
         <div class="actions">
           <a class="button primary" href="https://yamtrack.dannyvfilms.com">Try the live demo</a>
           <a class="button" href="https://github.com/dannyvfilms/Floppy">View on GitHub</a>
+          <a class="button" href="https://discord.gg/QrCpS2rd8j">Join Discord ↗</a>
         </div>
         <p class="demo-note">Demo login: <code>demo</code> / <code>demodemo</code></p>
 
         <div class="hero-art">
-          <img src="../assets/floppy-banner.webp" alt="Floppy mascot beside the colorful Floppy wordmark">
+          <img src="../assets/floppy-home-screen.png" alt="Floppy home screen showing a unified library for TV, movies, anime, and games">
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="what-floppy">
+        <p class="eyebrow">What you can track</p>
+        <h2 id="what-floppy">One library for all your downtime.</h2>
+        <p class="section-intro">Keep progress and history together across the things you watch, read, play, and listen to.</p>
+        <div class="media-grid" aria-label="Supported media types">
+          <div class="media-card"><span class="media-icon" aria-hidden="true">📺</span>TV</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">🎬</span>Movies</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">✨</span>Anime</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">📖</span>Manga</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">🎮</span>Video games</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">📚</span>Books</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">💥</span>Comics</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">🎲</span>Board games</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">🎵</span>Music</div>
+          <div class="media-card"><span class="media-icon" aria-hidden="true">🎙️</span>Podcasts</div>
         </div>
       </section>
 
       <section class="section" aria-labelledby="why-floppy">
         <p class="eyebrow">Why Floppy</p>
-        <h2 id="why-floppy">A daily driver, not another import destination.</h2>
-        <p class="section-intro">Floppy brings the jobs of a watchlist, media diary, progress tracker, recap dashboard, and owned-media collection into one self-hosted home.</p>
+        <h2 id="why-floppy">Your history should stay yours.</h2>
+        <p class="section-intro">Floppy is self-hosted, so your collection lives where you choose. No surprise subscription, no service deciding to shut down and take your history with it.</p>
+        <div class="why-grid">
+          <article class="why-card"><h3>Keep ownership and control</h3><p>Run Floppy on your own server and keep your media history under your control, with an open source project you can inspect and export from.</p></article>
+          <article class="why-card"><h3>Your personal “Wrapped”</h3><p>See the hours, titles, streaks, and patterns across everything you watch, listen to, read, and play, across all your services.</p></article>
+        </div>
+        <div class="art-break stats-art">
+          <img src="../assets/floppy-statistics.png" alt="Floppy statistics dashboard with hours spent, titles completed, activity rhythm, and time by media type">
+        </div>
+      </section>
 
-        <div class="feature-list">
-          <article class="feature">
-            <span class="feature-mark" aria-hidden="true">▶</span>
-            <div><h3>Track the whole shelf</h3><p>Movies, television, anime, manga, books, comics, games, board games, music, and podcasts share one library and one history.</p></div>
-          </article>
-          <article class="feature">
-            <span class="feature-mark" aria-hidden="true">↻</span>
-            <div><h3>Know what comes next</h3><p>Progress views, time-left data, unified history, statistics, public lists, and recommendations make the collection useful every day.</p></div>
-          </article>
-          <article class="feature">
-            <span class="feature-mark" aria-hidden="true">⌂</span>
-            <div><h3>Keep it yours</h3><p>Run it in Docker, keep the database on your own hardware, connect the services you already use, and export your data whenever you need it.</p></div>
-          </article>
+      <section class="section link-section" aria-labelledby="features-title">
+        <div class="link-panel features-panel">
+          <div>
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Tools for your media library.</h2>
+            <p>Follow progress, build lists, browse your history, and find patterns across your whole collection.</p>
+          </div>
+          <a class="button primary" href="features/">Explore features <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section link-section" aria-labelledby="integrations-title">
+        <div class="link-panel">
+          <div>
+            <p class="eyebrow">Integrations</p>
+            <h2 id="integrations-title">Connect your services.</h2>
+            <p>Connect the services and data sources that help make your Floppy library feel like home.</p>
+          </div>
+          <a class="button" href="integrations/">Explore integrations <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <div class="art-break">
         <img src="../assets/floppy-wallpaper.webp" alt="Pixel-art desk filled with movies, television, anime, music, books, games, podcasts, and the Floppy mascot">
       </div>
-
-      <section class="section" aria-labelledby="integration-title">
-        <div class="integration">
-          <p class="eyebrow">Building an integration?</p>
-          <h2 id="integration-title">Floppy has its own API surface.</h2>
-          <p>Floppy started as a Yamtrack fork and has diverged substantially. Integrations intended for Floppy should target this repository, its REST API at <code>/api/v1</code>, and the <code>ghcr.io/dannyvfilms/floppy</code> image.</p>
-          <div class="actions" style="justify-content:flex-start">
-            <a class="button primary" href="https://github.com/dannyvfilms/Floppy/wiki/7.-API-and-MCP-Server">API and MCP guide</a>
-            <a class="button" href="https://github.com/dannyvfilms/Floppy/releases">Latest releases</a>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer>
