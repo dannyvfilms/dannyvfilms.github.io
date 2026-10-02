@@ -326,10 +326,10 @@
         </div>
         <p class="section-intro">Plex can be a source for activity, ownership, planning, and metadata at the same time. Floppy keeps those jobs distinct so one connection can support the way your own media setup actually works.</p>
         <div class="feature-grid">
-          <article class="feature-card"><span class="card-label">01 / History</span><h3>Bring over what you already watched.</h3><p>Import movies, shows, episodes, anime, music tracks, and audiobooks. Run a one-time backfill or schedule recurring imports, with options for all libraries or a selected set.</p></article>
+          <article class="feature-card"><span class="card-label">01 / History</span><h3>Bring over what you already watched.</h3><p>Import movies, shows, episodes, anime, music tracks, and audiobooks. Run a one time backfill or schedule recurring imports, with options for all libraries or a selected set.</p></article>
           <article class="feature-card"><span class="card-label">02 / Live activity</span><h3>See playback while it happens.</h3><p>Plex webhooks can update play, pause, resume, stop, scrobble, and rating activity. Current playback can appear on Floppy Home, with history imports available to reconcile anything missed.</p></article>
           <article class="feature-card"><span class="card-label">03 / Planning</span><h3>Keep your Watchlist useful.</h3><p>Floppy can mirror Plex movies and shows into Planning every 15 minutes. Entries you have changed in Floppy stay yours instead of being overwritten by the sync.</p></article>
-          <article class="feature-card"><span class="card-label">04 / Music + books</span><h3>Let a Plex Music library be more than music.</h3><p>Choose Auto-detect, Music, or Audiobooks for each library. Chapter activity can become book progress, while regular tracks flow through Floppy’s music history.</p></article>
+          <article class="feature-card"><span class="card-label">04 / Music + books</span><h3>Let a Plex Music library be more than music.</h3><p>Choose Auto detect, Music, or Audiobooks for each library. Chapter activity can become book progress, while regular tracks flow through Floppy’s music history.</p></article>
           <article class="feature-card"><span class="card-label">05 / Collection</span><h3>Remember what is in the library.</h3><p>Capture resolution, HDR, audio codec, channels, bitrate, and container details so your Plex collection is useful even when you are not currently watching something.</p></article>
           <article class="feature-card"><span class="card-label">06 / Household</span><h3>Share selected activity safely.</h3><p>Share selected Plex usernames or libraries with another Floppy user without handing over your Plex password, account token, or server credentials.</p></article>
         </div>
@@ -342,13 +342,13 @@
         </div>
         <p class="section-intro">The first import gives Floppy context. The choices after that determine which parts of Plex stay in sync and how much of your server stack you want represented.</p>
         <div class="flow" aria-label="Plex setup flow">
-          <article class="flow-step"><strong>1</strong><h3>Connect Plex</h3><p>Use the account sign-in flow from Floppy’s Import page.</p></article>
+          <article class="flow-step"><strong>1</strong><h3>Connect Plex</h3><p>Use the account sign in flow from Floppy’s Import page.</p></article>
           <article class="flow-step"><strong>2</strong><h3>Choose libraries</h3><p>Sync all accessible libraries or select specific servers and sections.</p></article>
           <article class="flow-step"><strong>3</strong><h3>Run history import</h3><p>Backfill the activity you already have, safely deduplicated on repeat runs.</p></article>
-          <article class="flow-step"><strong>4</strong><h3>Enable webhooks</h3><p>Add the Floppy endpoint in Plex for near-real-time playback updates.</p></article>
+          <article class="flow-step"><strong>4</strong><h3>Enable webhooks</h3><p>Add the Floppy endpoint in Plex for near real time playback updates.</p></article>
           <article class="flow-step"><strong>5</strong><h3>Review matches</h3><p>Correct an unresolved item once and reuse that decision later.</p></article>
         </div>
-        <div class="callout"><strong>One important import setting:</strong><p>Overwrite mode is powerful, but it can affect TMDB-backed records created by another source when they share the same identity. For most first imports, a normal non-overwrite run is the safer place to start.</p></div>
+        <div class="callout"><strong>One important import setting:</strong><p>Overwrite mode is powerful, but it can affect TMDB backed records created by another source when they share the same identity. For most first imports, a normal non overwrite run is the safer place to start.</p></div>
       </section>
 
       <section class="section" aria-labelledby="webhooks-title">
@@ -374,10 +374,10 @@
           <span class="section-mark" aria-hidden="true">♫</span>
           <div><p class="eyebrow">Plex Music libraries</p><h2 id="library-types-title">One library type can hold two kinds of listening.</h2></div>
         </div>
-        <p class="section-intro">Plex stores audiobooks inside Music libraries often enough that Floppy gives the choice its own control. Automatic detection looks for audiobook-shaped signals, and you can override it when you know your library better.</p>
+        <p class="section-intro">Plex stores audiobooks inside Music libraries often enough that Floppy gives the choice its own control. Automatic detection looks for audiobook shaped signals, and you can override it when you know your library better.</p>
         <div class="split-grid">
           <article class="info-card"><h3>Music</h3><p>Track plays through Floppy’s music pipeline, with album and artist relationships, playback history, and collection details. MusicBrainz identifiers are preferred when they are available.</p></article>
-          <article class="info-card"><h3>Audiobooks</h3><p>Route a library to books and Floppy creates one book per audiobook album. Chapter-level activity is combined into progress, with author, summary, genres, runtime, and cover art carried into the book record.</p><p><strong>Book tracking must be enabled</strong> for audiobook records to be created.</p></article>
+          <article class="info-card"><h3>Audiobooks</h3><p>Route a library to books and Floppy creates one book per audiobook album. Chapter level activity is combined into progress, with author, summary, genres, runtime, and cover art carried into the book record.</p><p><strong>Book tracking must be enabled</strong> for audiobook records to be created.</p></article>
         </div>
       </section>
 
@@ -401,7 +401,7 @@
         </div>
         <p class="section-intro">Matching is a normal part of bringing a personal library into a broader media database. Floppy gives you a way to correct the exception without changing Plex itself.</p>
         <div class="boundary">
-          <article class="boundary-card read"><h3>Floppy reads from Plex</h3><p>Floppy can use Plex identity, library, history, webhook, Watchlist, playback, artwork, and media-format data to build its own records and views.</p></article>
+          <article class="boundary-card read"><h3>Floppy reads from Plex</h3><p>Floppy can use Plex identity, library, history, webhook, Watchlist, playback, artwork, and media format data to build its own records and views.</p></article>
           <article class="boundary-card limit"><h3>Floppy does not rewrite Plex</h3><p>Watched state, ratings, and collection changes are not pushed back into Plex. Watchlist sync flows from Plex into Floppy Planning, not the other direction.</p></article>
           <article class="boundary-card read"><h3>Fix a match once</h3><p>Matching Review lets you choose the right movie, show, episode, anime, music, or book record. Saved decisions are reused by later imports and webhooks.</p></article>
           <article class="boundary-card limit"><h3>Keep sharing narrow</h3><p>Webhook sharing is filtered by Plex username and library. The recipient must enable the share, and the owner can revoke it without sharing account credentials.</p></article>
@@ -411,7 +411,7 @@
       <section class="closing" aria-labelledby="closing-title">
         <p class="eyebrow">Keep Plex as your player</p>
         <h2 id="closing-title">Give the rest of your media life a place to meet it.</h2>
-        <p>Connect Plex when you want a portable, cross-media history that can remember what you watched, what you own, and what you want to watch next.</p>
+        <p>Connect Plex when you want a portable, cross media history that can remember what you watched, what you own, and what you want to watch next.</p>
         <div class="actions"><a class="button primary" href="https://yamtrack.dannyvfilms.com">Try Floppy</a><a class="button" href="../">Explore all integrations</a></div>
       </section>
     </main>

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07061b">
-  <meta name="description" content="See how Floppy connects to Jellyfin for automatic watch-history imports, live playback, Playback Reporting, two-way watched-state sync, and collection ownership.">
+  <meta name="description" content="See how Floppy connects to Jellyfin for automatic watch history imports, live playback, Playback Reporting, two way watched state sync, and collection ownership.">
   <link rel="canonical" href="https://dannyvfilms.github.io/floppy/integrations/jellyfin/">
   <meta property="og:title" content="Floppy + Jellyfin: History in, watched state back">
-  <meta property="og:description" content="Connect Jellyfin to Floppy for automatic history imports, live playback, Playback Reporting, and two-way watched-state sync.">
+  <meta property="og:description" content="Connect Jellyfin to Floppy for automatic history imports, live playback, Playback Reporting, and two way watched state sync.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dannyvfilms.github.io/floppy/integrations/jellyfin/">
   <meta property="og:image" content="https://dannyvfilms.github.io/assets/floppy-banner.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Floppy + Jellyfin: Watch History &amp; Two-Way Watched Sync</title>
+  <title>Floppy + Jellyfin: Watch History &amp; Two Way Watched Sync</title>
   <link rel="icon" type="image/png" href="../../../assets/floppy-icon.png">
   <style>
     :root {
@@ -306,7 +306,7 @@
           <div class="hero-aside" aria-label="Jellyfin integration highlights">
             <div class="stat"><strong>History</strong><span>Automatic pulls every four hours</span></div>
             <div class="stat"><strong>Live</strong><span>Playback and webhook events</span></div>
-            <div class="stat"><strong>Two-way Sync</strong><span>Watched and unwatched state</span></div>
+            <div class="stat"><strong>Two way Sync</strong><span>Watched and unwatched state</span></div>
           </div>
         </div>
       </section>
@@ -320,7 +320,7 @@
         <div class="feature-grid">
           <article class="feature-card"><span class="card-label">01 / History</span><h3>Pull in the watches you already have.</h3><p>Floppy queues a history pull when you connect and can continue automatically every four hours. Playback Reporting preserves individual plays and rewatches when its plugin API is available.</p></article>
           <article class="feature-card"><span class="card-label">02 / Live activity</span><h3>See playback while it happens.</h3><p>Jellyfin webhook events can update Floppy’s live playback card, current position, percentage, resume context, and history surfaces for movies and TV episodes.</p></article>
-          <article class="feature-card"><span class="card-label">03 / Two-way state</span><h3>Keep watched state aligned.</h3><p>Floppy can push watched or unwatched state to Jellyfin for movies and episodes, manually, hourly, after a webhook, or through the shared sync controls.</p></article>
+          <article class="feature-card"><span class="card-label">03 / Two way state</span><h3>Keep watched state aligned.</h3><p>Floppy can push watched or unwatched state to Jellyfin for movies and episodes, manually, hourly, after a webhook, or through the shared sync controls.</p></article>
           <article class="feature-card"><span class="card-label">04 / Collection</span><h3>Know what exists on your server.</h3><p>Item Added and Item Deleted events maintain Jellyfin library ownership in Floppy. This is collection presence, not a promise of full A/V format metadata.</p></article>
           <article class="feature-card"><span class="card-label">05 / Recovery</span><h3>Keep a manual route for old history.</h3><p>Upload a Playback Reporting TSV export when the plugin cannot be exposed through the API. Repeated uploads are handled safely, with a 50 MB file limit.</p></article>
         </div>
@@ -348,10 +348,10 @@
           <span class="section-mark" aria-hidden="true">⌘</span>
           <div><p class="eyebrow">Two plugins, two jobs</p><h2 id="plugins-title">Live events and deep history are different layers.</h2></div>
         </div>
-        <p class="section-intro">The official and community webhook plugins are two setup paths for the same Floppy integration. Playback Reporting is a separate plugin with a different job: supplying historical per-play detail.</p>
+        <p class="section-intro">The official and community webhook plugins are two setup paths for the same Floppy integration. Playback Reporting is a separate plugin with a different job: supplying historical per play detail.</p>
         <div class="split-grid">
-          <article class="info-card"><h3>Webhook plugin</h3><p>Use the official Stable-repository plugin when your server can access it, or the community plugin when that route fits your setup. Either path can send live events to Floppy.</p><ul><li>Playback start, pause, progress, and stop</li><li>Item added and item deleted</li><li>Optional MarkPlayed and MarkUnplayed events</li><li>Filter events to the Jellyfin users you choose</li></ul></article>
-          <article class="info-card"><h3>Playback Reporting</h3><p>When the plugin API is available to Floppy, automatic pulls can preserve individual plays, rewatches, dates, and durations. If it is unavailable, Floppy falls back to Jellyfin’s current watched state.</p><ul><li>Full per-play history when available</li><li>Incremental sync for large histories</li><li>Manual TSV upload as another route</li><li>Fallback: at most one play per item</li><li>Large first histories may need multiple bounded pulls</li></ul></article>
+          <article class="info-card"><h3>Webhook plugin</h3><p>Use the official Stable repository plugin when your server can access it, or the community plugin when that route fits your setup. Either path can send live events to Floppy.</p><ul><li>Playback start, pause, progress, and stop</li><li>Item added and item deleted</li><li>Optional MarkPlayed and MarkUnplayed events</li><li>Filter events to the Jellyfin users you choose</li></ul></article>
+          <article class="info-card"><h3>Playback Reporting</h3><p>When the plugin API is available to Floppy, automatic pulls can preserve individual plays, rewatches, dates, and durations. If it is unavailable, Floppy falls back to Jellyfin’s current watched state.</p><ul><li>Full per play history when available</li><li>Incremental sync for large histories</li><li>Manual TSV upload as another route</li><li>Fallback: at most one play per item</li><li>Large first histories may need multiple bounded pulls</li></ul></article>
         </div>
       </section>
 
@@ -360,7 +360,7 @@
           <span class="section-mark" aria-hidden="true">⇄</span>
           <div><p class="eyebrow">The data directions</p><h2 id="events-title">Three paths, three different meanings.</h2></div>
         </div>
-        <p class="section-intro">Jellyfin playback, Jellyfin history, and watched-state sync should not be treated as the same thing. The distinction makes it easier to understand what Floppy can recover and what it can send back.</p>
+        <p class="section-intro">Jellyfin playback, Jellyfin history, and watched state sync should not be treated as the same thing. The distinction makes it easier to understand what Floppy can recover and what it can send back.</p>
         <div class="diagram" aria-label="Jellyfin and Floppy data directions">
           <div class="diagram-row"><div class="diagram-node"><strong>Jellyfin playback</strong><span>What is happening now</span></div><div class="diagram-arrow">webhook →</div><div class="diagram-node"><strong>Floppy live playback + history</strong><span>Home, progress, and completed activity</span></div></div>
           <div class="diagram-row"><div class="diagram-node"><strong>Jellyfin history</strong><span>What the server records over time</span></div><div class="diagram-arrow">pull / TSV →</div><div class="diagram-node"><strong>Floppy watch history</strong><span>Individual plays when Playback Reporting is available</span></div></div>
@@ -376,7 +376,7 @@
         </div>
         <p class="section-intro">Jellyfin webhooks arrive at Floppy through a tokenized endpoint and are processed asynchronously. They cover movies and TV episodes; music and audiobook playback do not use the active Jellyfin webhook path.</p>
         <div class="event-table" aria-label="Jellyfin webhook event behavior">
-          <div class="event-row"><strong>Play / Pause</strong><span>Create or update in-progress playback and the live playback surface. Pause updates the live card but does not create a durable tracking event by itself.</span></div>
+          <div class="event-row"><strong>Play / Pause</strong><span>Create or update in progress playback and the live playback surface. Pause updates the live card but does not create a durable tracking event by itself.</span></div>
           <div class="event-row"><strong>Stop</strong><span>Updates progress and can mark the item completed when usable position and duration data support it. Jellyfin’s own Played flag can also establish completion.</span></div>
           <div class="event-row"><strong>Item Added / Deleted</strong><span>Maintain whether a resolvable movie or episode exists in the connected Jellyfin library.</span></div>
           <div class="event-row"><strong>MarkPlayed / MarkUnplayed</strong><span>Optional manual state events. Unplayed retracts the latest matching state rather than blindly erasing all older movie history.</span></div>
@@ -388,10 +388,10 @@
           <span class="section-mark" aria-hidden="true">!</span>
           <div><p class="eyebrow">Know the scope</p><h2 id="limits-title">Jellyfin is focused, and that is useful.</h2></div>
         </div>
-        <p class="section-intro">The integration has a strong movie and TV workflow. Keeping its current limits explicit makes the two-way sync promise easier to trust.</p>
+        <p class="section-intro">The integration has a strong movie and TV workflow. Keeping its current limits explicit makes the two way sync promise easier to trust.</p>
         <div class="boundary">
-          <article class="boundary-card supported"><h3>Supported today</h3><p>Movies and TV episodes, automatic history pulls, Playback Reporting, live webhooks, live playback, library ownership, manual TSV imports, and watched-state sync in both directions.</p></article>
-          <article class="boundary-card limit"><h3>Not currently part of the path</h3><p>No Jellyfin Watchlist sync, music or audiobook synchronization, rating synchronization, Plex-style webhook sharing, or rich Jellyfin A/V format metadata.</p></article>
+          <article class="boundary-card supported"><h3>Supported today</h3><p>Movies and TV episodes, automatic history pulls, Playback Reporting, live webhooks, live playback, library ownership, manual TSV imports, and watched state sync in both directions.</p></article>
+          <article class="boundary-card limit"><h3>Not currently part of the path</h3><p>No Jellyfin Watchlist sync, music or audiobook synchronization, rating synchronization, Plex style webhook sharing, or rich Jellyfin A/V format metadata.</p></article>
           <article class="boundary-card supported"><h3>Matching depends on metadata</h3><p>Floppy prefers TMDB, TVDB, and IMDb IDs, with fallback matching. Keep those providers enabled in Jellyfin; if an item still does not match, correct its metadata in Jellyfin and run another pull.</p></article>
           <article class="boundary-card limit"><h3>Fallback history is smaller</h3><p>Without Playback Reporting access, Jellyfin’s current watched state cannot recover rewatches, individual play dates, durations, or older plays that are no longer represented by the server.</p></article>
         </div>
